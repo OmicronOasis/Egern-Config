@@ -1,0 +1,540 @@
+# Egern 2026 · 精修版
+# 基于原配置：整理排版、补充维护说明，并统一测速地址。
+# 所有远程规则集引用、更新周期、分流规则及匹配顺序均保留。
+# 600 秒 = 10 分钟；21600 秒 = 6 小时；86400 秒 = 24 小时。
+
+# 01 · 全局设置
+ipv6: true
+# 沿用原配置：允许同一 Wi-Fi 下的其他设备连接本机代理。
+allow_external_connections: true
+block_quic: false
+hijack_dns:
+  - '*'
+# 统一测速地址：下方三个地区自动测速组继承此设置。
+proxy_latency_test_url: https://www.gstatic.com/generate_204
+
+# 02 · DNS 解析
+dns:
+  # 引导 DNS：用于启动解析；沿用国内可直达的 IP。
+  bootstrap:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 解析上游分组；同组服务器并行查询，使用最快返回的结果。
+  upstreams:
+    国内 DNS:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+
+    # 业务分组名称：这里使用 Google / Cloudflare DNS，并非 OpenAI 官方 DNS。
+    OpenAI DNS:
+      - https://8.8.8.8/dns-query
+      - https://1.1.1.1/dns-query
+
+    # 其他境外域名使用的解析上游。
+    境外 DNS:
+      - https://8.8.4.4/dns-query
+      - https://1.0.0.1/dns-query
+
+  # DNS 分流：按原顺序保留，先命中者生效。
+  # 域名补充项与远程规则集共同保留，便于维持原有覆盖范围。
+  forward:
+    # 局域网与本地域名：交给系统 DNS。
+    - domain_suffix:
+        match: lan
+        value: system
+    - domain_suffix:
+        match: local
+        value: system
+    - domain_suffix:
+        match: localhost
+        value: system
+    - domain_suffix:
+        match: home
+        value: system
+    - domain_suffix:
+        match: arpa
+        value: system
+    - domain_suffix:
+        match: internal
+        value: system
+    - domain_suffix:
+        match: localdomain
+        value: system
+    - domain_regex:
+        match: ^[^.]+$
+        value: system
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
+        value: system
+        update_interval: 86400
+
+    # 加密 DNS 服务域名：交给引导 DNS，保持启动解析路径。
+    - domain:
+        match: dns.alidns.com
+        value: bootstrap
+    - domain:
+        match: doh.pub
+        value: bootstrap
+
+    # 订阅服务域名：使用国内解析。
+    - domain:
+        match: api.kuaileigo.sbs
+        value: 国内 DNS
+
+    # OpenAI 及原有配套服务：使用独立业务 DNS 分组。
+    - domain_suffix:
+        match: openai.com
+        value: OpenAI DNS
+    - domain_suffix:
+        match: chatgpt.com
+        value: OpenAI DNS
+    - domain_suffix:
+        match: oaistatic.com
+        value: OpenAI DNS
+    - domain_suffix:
+        match: oaiusercontent.com
+        value: OpenAI DNS
+    - domain_suffix:
+        match: oaistatsig.com
+        value: OpenAI DNS
+    - domain_suffix:
+        match: ct.sendgrid.net
+        value: OpenAI DNS
+    - domain_suffix:
+        match: intercom.io
+        value: OpenAI DNS
+    - domain_suffix:
+        match: intercomcdn.com
+        value: OpenAI DNS
+    - domain:
+        match: cdn.openaimerge.com
+        value: OpenAI DNS
+    - domain:
+        match: challenges.cloudflare.com
+        value: OpenAI DNS
+    - domain:
+        match: cdn.workos.com
+        value: OpenAI DNS
+    - domain:
+        match: forwarder.workos.com
+        value: OpenAI DNS
+    - domain:
+        match: frontend-apps-multi-region.workos.com
+        value: OpenAI DNS
+    - domain:
+        match: images.workoscdn.com
+        value: OpenAI DNS
+    - domain:
+        match: setup.workos.com
+        value: OpenAI DNS
+    - domain:
+        match: workos.imgix.net
+        value: OpenAI DNS
+    - domain:
+        match: js.stripe.com
+        value: OpenAI DNS
+    - domain:
+        match: o207216.ingest.sentry.io
+        value: OpenAI DNS
+    - domain:
+        match: o33249.ingest.sentry.io
+        value: OpenAI DNS
+    - domain:
+        match: rum.browser-intake-datadoghq.com
+        value: OpenAI DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+        value: OpenAI DNS
+        update_interval: 86400
+
+    # Apple：沿用国内解析策略。
+    - domain_suffix:
+        match: apple.com
+        value: 国内 DNS
+    - domain_suffix:
+        match: icloud.com
+        value: 国内 DNS
+    - domain_suffix:
+        match: icloud-content.com
+        value: 国内 DNS
+    - domain_suffix:
+        match: cdn-apple.com
+        value: 国内 DNS
+    - domain_suffix:
+        match: apple-dns.net
+        value: 国内 DNS
+    - domain_suffix:
+        match: aaplimg.com
+        value: 国内 DNS
+    - domain_suffix:
+        match: mzstatic.com
+        value: 国内 DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
+        value: 国内 DNS
+        update_interval: 86400
+
+    # Twitter：沿用境外解析策略。
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
+        value: 境外 DNS
+        update_interval: 86400
+
+    # Telegram：沿用境外解析策略。
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Telegram/Telegram.list
+        value: 境外 DNS
+        update_interval: 86400
+
+    # 国内域名与原有 ChinaMax 规则集。
+    - domain_suffix:
+        match: cn
+        value: 国内 DNS
+    - proxy_rule_set:
+        match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax.list
+        value: 国内 DNS
+        update_interval: 86400
+
+    # DNS 最终兜底：境外 DNS。
+    - domain_wildcard:
+        match: '*'
+        value: 境外 DNS
+
+  # 本地回环映射。
+  hosts:
+    localhost:
+      - 127.0.0.1
+      - ::1
+    '*.localhost':
+      - 127.0.0.1
+      - ::1
+
+  # 代理 DNS 的独立上游：沿用原值。
+  # 按 Egern 当前文档，此路径直连这些上游，并跳过上面的 forward。
+  proxy_nameservers:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  # 保留加密 DNS 的 TLS 证书校验。
+  skip_tls_verify: false
+
+# 03 · 使用真实 IP 的域名
+# 沿用原有本地域名、Apple、时间同步及应用兼容条目。
+real_ip_domains:
+  - lan
+  - '*.lan'
+  - local
+  - '*.local'
+  - localhost
+  - '*.localhost'
+  - home
+  - '*.home'
+  - arpa
+  - '*.arpa'
+  - internal
+  - '*.internal'
+  - localdomain
+  - '*.localdomain'
+  - apple.com
+  - '*.apple.com'
+  - icloud.com
+  - '*.icloud.com'
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - ntp.*.com
+  - ntp.*.org
+  - market.xiaomi.com
+  - '*.market.xiaomi.com'
+
+# 04 · 策略组
+# 保留原名称、类型、候选顺序、节点筛选及隐藏状态。
+policy_groups:
+  # 订阅入口：保留外部订阅组结构，订阅 URL 留空，供用户在 Egern 内手动添加。
+  - external:
+      name: 机场订阅
+      type: select
+      urls: []
+      filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*$
+      update_interval: 21600
+
+  - select:
+      name: 直连
+      policies:
+        - DIRECT
+      hidden: true
+
+  # 默认出口：手动选择地区组或其他候选，不自动在地区组之间故障切换。
+  - select:
+      name: 🚀 默认
+      policies:
+        - 🇭🇰 香港
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 🎯 手动选择
+        - 直连
+
+  - select:
+      name: 🎯 手动选择
+      policies:
+        - 机场订阅
+      flatten: true
+
+  - select:
+      name: 🐦 Twitter
+      policies:
+        - 🚀 默认
+        - 🇭🇰 香港
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 🎯 手动选择
+        - 直连
+
+  - select:
+      name: ✈️ Telegram
+      policies:
+        - 🚀 默认
+        - 🇸🇬 新加坡
+        - 🇭🇰 香港
+        - 🇺🇸 美国
+        - 🎯 手动选择
+        - 直连
+
+  # OpenAI：保留原候选及顺序；地区组内部仍可能自动切换节点。
+  - select:
+      name: 🤖 OpenAI
+      policies:
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 🇭🇰 香港
+        - 🎯 手动选择
+
+  - select:
+      name: 🍎 Apple
+      policies:
+        - 直连
+        - 🚀 默认
+        - 🇭🇰 香港
+        - 🇸🇬 新加坡
+        - 🇺🇸 美国
+        - 🎯 手动选择
+
+  # 🇭🇰 香港：组内自动选择低延迟节点，测速地址继承全局设置。
+  # 每 600 秒测试；切换容差 100 毫秒；单次超时 5 秒。
+  - auto_test:
+      name: 🇭🇰 香港
+      policies:
+        - 机场订阅
+      flatten: true
+      filter: (?i)(港|🇭🇰|hong\s*kong|(^|[^a-z])hk([^a-z]|$))
+      interval: 600
+      tolerance: 100
+      timeout: 5
+
+  # 🇸🇬 新加坡：组内自动选择低延迟节点，测速地址继承全局设置。
+  # 每 600 秒测试；切换容差 100 毫秒；单次超时 5 秒。
+  - auto_test:
+      name: 🇸🇬 新加坡
+      policies:
+        - 机场订阅
+      flatten: true
+      filter: (?i)(新加坡|狮城|獅城|🇸🇬|singapore|(^|[^a-z])sg([^a-z]|$)|(^|[^a-z一-鿿])新(?=[^a-z一-鿿]|$))
+      interval: 600
+      tolerance: 100
+      timeout: 5
+
+  # 🇺🇸 美国：组内自动选择低延迟节点，测速地址继承全局设置。
+  # 每 600 秒测试；切换容差 100 毫秒；单次超时 5 秒。
+  - auto_test:
+      name: 🇺🇸 美国
+      policies:
+        - 机场订阅
+      flatten: true
+      filter: (?i)(美|🇺🇸|united\s*states|(^|[^a-z])(us|usa)([^a-z]|$))
+      interval: 600
+      tolerance: 100
+      timeout: 5
+
+# 05 · 流量分流
+# 全部规则及远程规则集引用按原顺序保留；先命中者生效。
+rules:
+  # 订阅服务与国内加密 DNS 服务域名直连。
+  - domain:
+      match: api.kuaileigo.sbs
+      policy: 直连
+  - domain:
+      match: dns.alidns.com
+      policy: 直连
+  - domain:
+      match: doh.pub
+      policy: 直连
+
+  # 独立业务 DNS 上游的连接：交给 OpenAI 策略组。
+  - ip_cidr:
+      match: 8.8.8.8/32
+      policy: 🤖 OpenAI
+      no_resolve: true
+  - ip_cidr:
+      match: 1.1.1.1/32
+      policy: 🤖 OpenAI
+      no_resolve: true
+
+  # 其他境外 DNS 上游的连接：交给默认策略组。
+  - ip_cidr:
+      match: 8.8.4.4/32
+      policy: 🚀 默认
+      no_resolve: true
+  - ip_cidr:
+      match: 1.0.0.1/32
+      policy: 🚀 默认
+      no_resolve: true
+
+  # 局域网与本地域名直连。
+  - domain_suffix:
+      match: lan
+      policy: 直连
+  - domain_suffix:
+      match: local
+      policy: 直连
+  - domain_suffix:
+      match: localhost
+      policy: 直连
+  - domain_suffix:
+      match: home
+      policy: 直连
+  - domain_suffix:
+      match: arpa
+      policy: 直连
+  - domain_suffix:
+      match: internal
+      policy: 直连
+  - domain_suffix:
+      match: localdomain
+      policy: 直连
+  - domain_regex:
+      match: ^[^.]+$
+      policy: 直连
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
+      policy: 直连
+      update_interval: 86400
+
+  # 去广告：保留原规则集及原有优先级。
+  - rule_set:
+      match: https://github.com/217heidai/adblockfilters/releases/download/rule/adblockloon.list
+      policy: REJECT
+      update_interval: 86400
+
+  # OpenAI：原有手写域名与远程规则集共同保留。
+  - domain_suffix:
+      match: openai.com
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: chatgpt.com
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: oaistatic.com
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: oaiusercontent.com
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: oaistatsig.com
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: ct.sendgrid.net
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: intercom.io
+      policy: 🤖 OpenAI
+  - domain_suffix:
+      match: intercomcdn.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: cdn.openaimerge.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: challenges.cloudflare.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: cdn.workos.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: forwarder.workos.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: frontend-apps-multi-region.workos.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: images.workoscdn.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: setup.workos.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: workos.imgix.net
+      policy: 🤖 OpenAI
+  - domain:
+      match: js.stripe.com
+      policy: 🤖 OpenAI
+  - domain:
+      match: o207216.ingest.sentry.io
+      policy: 🤖 OpenAI
+  - domain:
+      match: o33249.ingest.sentry.io
+      policy: 🤖 OpenAI
+  - domain:
+      match: rum.browser-intake-datadoghq.com
+      policy: 🤖 OpenAI
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+      policy: 🤖 OpenAI
+      update_interval: 86400
+
+  # Apple 特例先直连，再交给 Apple 规则集及策略组。
+  - domain_suffix:
+      match: push.apple.com
+      policy: 直连
+  - domain_suffix:
+      match: ls.apple.com
+      policy: 直连
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
+      policy: 🍎 Apple
+      update_interval: 86400
+
+  # Twitter 应用分流。
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
+      policy: 🐦 Twitter
+      update_interval: 86400
+
+  # Telegram 应用分流。
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Telegram/Telegram.list
+      policy: ✈️ Telegram
+      update_interval: 86400
+
+  # 国内通用规则集直连。
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax.list
+      policy: 直连
+      update_interval: 86400
+
+  # 境外通用规则集使用默认出口。
+  - rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Global/Global.list
+      policy: 🚀 默认
+      update_interval: 86400
+
+  # 中国 IP 兜底直连；保留原有解析行为。
+  - geoip:
+      match: CN
+      policy: 直连
+
+  # 最终兜底：默认出口。
+  - default:
+      policy: 🚀 默认
+
+# 默认订阅关联。
+default_subscription_group: 机场订阅
