@@ -1,8 +1,10 @@
-# Egern 特调版
+# Egern Config · Egern 特调版
 
-**Egern Custom Configuration for iOS**
+**Egern Config & Rules for iOS — YAML Configuration**
 
-一套经过整理与调试的 Egern 网络代理配置，注重结构清晰、规则管理、DNS 解析与日常使用体验。
+一套经过整理与调试的 Egern 配置文件（YAML），面向 iPhone 和 iPad，提供规则分流、DNS 优化、地区节点自动测速及 OpenAI 专属策略，并附有订阅导入图解教程。
+
+An Egern configuration for iOS and iPadOS featuring rule-based routing, DNS management, automatic regional proxy latency testing, dedicated OpenAI policies, and an illustrated subscription setup guide. Bring your own proxy subscription.
 
 > 本项目仅提供 Egern 配置文件，不提供机场节点、订阅服务或网络服务。
 
@@ -89,5 +91,5 @@
 
 ---
 
-**Project:** Egern 特调版  
+**Project:** Egern Config · Egern 特调版  
 **Config format:** YAML
