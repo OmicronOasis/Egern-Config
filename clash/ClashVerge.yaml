@@ -1,11 +1,11 @@
-# Clash Verge / Mihomo | 2026-12-08
-# 2026-12-09: route the Akamai Steam download CDN through SteamDownload.
-# 2026-12-09: removed inherited Usage selector; retained Subscription provider and all routing groups.
-# Egern group names and ordering; no personal subscription is included.
-# Subscription: 2 hours. Health checks: 90 seconds. Switch tolerance: 30 ms.
-# Steam Download: content CDN domains only; store/community/login use Global.
-# Public template: replace the example provider URL privately before use.
-# TUN is controlled from Clash Verge and is disabled in this file by default.
+# Clash Verge / Mihomo 配置｜基于 2026-12-08 版本
+# 2026-12-09：将 Akamai Steam 下载 CDN 分流至 SteamDownload 策略组。
+# 2026-12-09：移除继承而来的 Usage 展示组；保留 Subscription 订阅提供者及全部分流策略组。
+# 策略组名称与排序参照 Egern；此公开模板不包含个人订阅地址。
+# 订阅每 2 小时更新；节点健康检查间隔 90 秒；切换容差 30 毫秒。
+# Steam Download 仅匹配游戏内容 CDN；商店、社区和登录流量仍走 Global。
+# 公开模板：使用前请在本地私有副本中替换订阅地址。
+# TUN 由 Clash Verge 客户端控制；本文件默认关闭。
 
 mixed-port: 7897
 allow-lan: false
@@ -262,7 +262,7 @@ sniffer:
 proxy-providers:
   Subscription:
     type: http
-    # Replace this reserved example URL with your own subscription URL in a private copy.
+    # 请在本地私有副本中，将占位地址替换为你自己的机场订阅 URL。
     url: https://example.invalid/replace-with-your-subscription-url
     path: ./providers/Subscription.yaml
     interval: 7200
