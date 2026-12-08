@@ -1,0 +1,928 @@
+# Clash Verge / Mihomo | 2026-12-08
+# 2026-12-09: route the Akamai Steam download CDN through SteamDownload.
+# 2026-12-09: removed inherited Usage selector; retained Subscription provider and all routing groups.
+# Egern group names and ordering; no personal subscription is included.
+# Subscription: 2 hours. Health checks: 90 seconds. Switch tolerance: 30 ms.
+# Steam Download: content CDN domains only; store/community/login use Global.
+# Public template: replace the example provider URL privately before use.
+# TUN is controlled from Clash Verge and is disabled in this file by default.
+
+mixed-port: 7897
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: warning
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+tun:
+  enable: false
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+hosts:
+  localhost:
+  - 127.0.0.1
+  - ::1
+  +.localhost:
+  - 127.0.0.1
+  - ::1
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: true
+  cache-algorithm: arc
+  prefer-h3: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: fdfe:dcba:9876::1/64
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - +.lan
+  - +.local
+  - +.localhost
+  - +.home
+  - +.arpa
+  - +.internal
+  - +.localdomain
+  - +.apple.com
+  - +.icloud.com
+  - +.icloud-content.com
+  - +.cdn-apple.com
+  - +.apple-dns.net
+  - +.aaplimg.com
+  - +.mzstatic.com
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - ntp.*.com
+  - ntp.*.org
+  - market.xiaomi.com
+  - +.market.xiaomi.com
+  - +.steamcontent.com
+  - +.content.steampowered.com
+  - +.cs.steampowered.com
+  - client-download.steampowered.com
+  - steamcdn-a.akamaihd.net
+  - steampipe.akamaized.net
+  - steampipe-kr.akamaized.net
+  - steampipe-partner.akamaized.net
+  - dl.steam.clngaa.com
+  - dl.steam.ksyna.com
+  - st.dl.bscstorage.net
+  - st.dl.eccdnx.com
+  - st.dl.pinyuncloud.com
+  - steampipe.steamcontent.tnkjmec.com
+  - steampowered.com.8686c.com
+  - xz.pphimalayanrt.com
+  - +.content.steamchina.com
+  - steam.apac.qtlglb.com
+  - steam.eca.qtlglb.com
+  - steam.naeu.qtlglb.com
+  - steam.ru.qtlglb.com
+  - steam.cdn.on.net
+  - steam.cdn.orcon.net.nz
+  - steam.cdn.slingshot.co.nz
+  - steam.cdn.webra.ru
+  use-hosts: true
+  use-system-hosts: true
+  respect-rules: true
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query#DIRECT
+  - https://doh.pub/dns-query#DIRECT
+  nameserver:
+  - https://8.8.4.4/dns-query
+  - https://1.0.0.1/dns-query
+  nameserver-policy:
+    +.lan:
+    - system
+    +.local:
+    - system
+    +.localhost:
+    - system
+    +.home:
+    - system
+    +.arpa:
+    - system
+    +.internal:
+    - system
+    +.localdomain:
+    - system
+    rule-set:Lan:
+    - system
+    dns.alidns.com:
+    - 223.5.5.5
+    - 119.29.29.29
+    doh.pub:
+    - 223.5.5.5
+    - 119.29.29.29
+    +.apple.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.icloud.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.icloud-content.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.cdn-apple.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.apple-dns.net:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.aaplimg.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.mzstatic.com:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    rule-set:Apple:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.cn:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    rule-set:ChinaMax:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    +.openai.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.chatgpt.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.oaistatic.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.oaiusercontent.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.oaistatsig.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.ct.sendgrid.net:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.intercom.io:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    +.intercomcdn.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    cdn.openaimerge.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    challenges.cloudflare.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    cdn.workos.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    forwarder.workos.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    frontend-apps-multi-region.workos.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    images.workoscdn.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    setup.workos.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    workos.imgix.net:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    js.stripe.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    o207216.ingest.sentry.io:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    o33249.ingest.sentry.io:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    rum.browser-intake-datadoghq.com:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    rule-set:OpenAI:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    rule-set:Twitter:
+    - https://8.8.4.4/dns-query
+    - https://1.0.0.1/dns-query
+    rule-set:Telegram:
+    - https://8.8.4.4/dns-query
+    - https://1.0.0.1/dns-query
+    rule-set:SteamDownload:
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
+    rule-set:YouTube:
+    - https://8.8.4.4/dns-query
+    - https://1.0.0.1/dns-query
+  direct-nameserver:
+  - https://dns.alidns.com/dns-query#DIRECT
+  - https://doh.pub/dns-query#DIRECT
+  direct-nameserver-follow-policy: true
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+    TLS:
+      ports:
+      - 443
+    QUIC:
+      ports:
+      - 443
+  skip-domain:
+  - +.lan
+  - +.local
+  - +.localhost
+  - +.home
+  - +.arpa
+  - +.internal
+  - +.localdomain
+proxy-providers:
+  Subscription:
+    type: http
+    # Replace this reserved example URL with your own subscription URL in a private copy.
+    url: https://example.invalid/replace-with-your-subscription-url
+    path: ./providers/Subscription.yaml
+    interval: 7200
+    header:
+      User-Agent:
+      - clash.meta
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*$
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 90
+      timeout: 5000
+      lazy: true
+      expected-status: 204
+    proxy: DIRECT
+proxy-groups:
+- name: Direct
+  type: select
+  proxies:
+  - DIRECT
+  hidden: true
+- name: 🚀 Global
+  type: select
+  proxies:
+  - 🇭🇰 Hong Kong
+  - 🇸🇬 Singapore
+  - 🇯🇵 Japan
+  - 🌏 Taiwan
+  - 🇺🇸 United States
+  - 🎯 Manual
+  - Direct
+  url: https://www.gstatic.com/generate_204
+- name: 🎯 Manual
+  type: select
+  proxies:
+  - DIRECT
+  use:
+  - Subscription
+- name: 🤖 OpenAI
+  type: select
+  proxies:
+  - 🇸🇬 Singapore · OpenAI
+  - 🇯🇵 Japan · OpenAI
+  - 🌏 Taiwan · OpenAI
+  - 🇺🇸 United States · OpenAI
+  url: https://chatgpt.com/cdn-cgi/trace
+- name: ✈️ Telegram
+  type: select
+  proxies:
+  - 🇸🇬 Singapore · Telegram
+  - 🇭🇰 Hong Kong · Telegram
+  - 🇯🇵 Japan · Telegram
+  - 🌏 Taiwan · Telegram
+  - 🇺🇸 United States · Telegram
+  url: https://telegram.org/favicon.ico
+- name: 📺 YouTube
+  type: select
+  proxies:
+  - 🇭🇰 Hong Kong · CN
+  - ⚡ CN Auto
+  - 🇸🇬 Singapore · CN
+  - 🇯🇵 Japan · CN
+  - 🇰🇷 South Korea · CN
+  - 🇻🇳 Vietnam · CN
+  - 🚀 Global
+  - 🎯 Manual
+  url: https://www.youtube.com/generate_204
+- name: 🐦 Twitter
+  type: select
+  proxies:
+  - 🇭🇰 Hong Kong · Twitter
+  - 🇸🇬 Singapore · Twitter
+  - 🇯🇵 Japan · Twitter
+  - 🌏 Taiwan · Twitter
+  - 🇺🇸 United States · Twitter
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+- name: 🍎 Apple
+  type: select
+  proxies:
+  - Direct
+  - 🇭🇰 Hong Kong · Apple
+  - 🇸🇬 Singapore · Apple
+  - 🇯🇵 Japan · Apple
+  - 🌏 Taiwan · Apple
+  - 🇺🇸 United States · Apple
+  url: https://captive.apple.com/hotspot-detect.html
+- name: 🎮 Steam Download
+  type: select
+  proxies:
+  - Direct
+  - 🚀 Global
+- name: 🇭🇰 Hong Kong
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+  url: https://www.gstatic.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: false
+- name: 🇸🇬 Singapore
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+  url: https://www.gstatic.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: false
+- name: 🇯🇵 Japan
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+  url: https://www.gstatic.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: false
+- name: 🌏 Taiwan
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+  url: https://www.gstatic.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: false
+- name: 🇺🇸 United States
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+  url: https://www.gstatic.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: false
+- name: 🇭🇰 Hong Kong · Twitter
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇸🇬 Singapore · Twitter
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇯🇵 Japan · Twitter
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🌏 Taiwan · Twitter
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇺🇸 United States · Twitter
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+  url: https://abs.twimg.com/favicons/twitter.3.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇸🇬 Singapore · Telegram
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+  url: https://telegram.org/favicon.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇭🇰 Hong Kong · Telegram
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+  url: https://telegram.org/favicon.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇯🇵 Japan · Telegram
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+  url: https://telegram.org/favicon.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🌏 Taiwan · Telegram
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+  url: https://telegram.org/favicon.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇺🇸 United States · Telegram
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+  url: https://telegram.org/favicon.ico
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇸🇬 Singapore · OpenAI
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+  url: https://chatgpt.com/cdn-cgi/trace
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇯🇵 Japan · OpenAI
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+  url: https://chatgpt.com/cdn-cgi/trace
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🌏 Taiwan · OpenAI
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+  url: https://chatgpt.com/cdn-cgi/trace
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇺🇸 United States · OpenAI
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+  url: https://chatgpt.com/cdn-cgi/trace
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: ⚡ CN Auto
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇭🇰 Hong Kong · CN
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?=.*香港)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇸🇬 Singapore · CN
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?=.*新加坡)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇯🇵 Japan · CN
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?=.*日本)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇰🇷 South Korea · CN
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?=.*韩国)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇻🇳 Vietnam · CN
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?=.*越南)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+  url: https://www.youtube.com/generate_204
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 204
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇭🇰 Hong Kong · Apple
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+  url: https://captive.apple.com/hotspot-detect.html
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇸🇬 Singapore · Apple
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+  url: https://captive.apple.com/hotspot-detect.html
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇯🇵 Japan · Apple
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+  url: https://captive.apple.com/hotspot-detect.html
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🌏 Taiwan · Apple
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+  url: https://captive.apple.com/hotspot-detect.html
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+- name: 🇺🇸 United States · Apple
+  type: url-test
+  use:
+  - Subscription
+  filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+  url: https://captive.apple.com/hotspot-detect.html
+  interval: 90
+  tolerance: 30
+  timeout: 5000
+  lazy: true
+  expected-status: 200
+  empty-fallback: REJECT
+  hidden: true
+rule-providers:
+  Lan:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
+    path: ./rules/Lan.list
+    interval: 86400
+  OpenAI:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs
+    path: ./rules/OpenAI.mrs
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
+    path: ./rules/Apple.list
+    interval: 86400
+  Twitter:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list
+    path: ./rules/Twitter.list
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+    path: ./rules/Telegram.mrs
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
+    path: ./rules/YouTube.list
+    interval: 86400
+  Steam:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.list
+    path: ./rules/Steam.list
+    interval: 86400
+  ChinaMax:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./rules/ChinaMax.mrs
+    interval: 86400
+  Global:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.list
+    path: ./rules/Global.list
+    interval: 86400
+  TelegramIP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    path: ./rules/TelegramIP.mrs
+    interval: 86400
+  AdBlock:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.mrs
+    path: ./rules/AdBlock.mrs
+    interval: 28800
+  ChinaIP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    path: ./rules/ChinaIP.mrs
+    interval: 86400
+  SteamDownload:
+    type: inline
+    behavior: domain
+    payload:
+    - +.steamcontent.com
+    - +.content.steampowered.com
+    - +.cs.steampowered.com
+    - client-download.steampowered.com
+    - steamcdn-a.akamaihd.net
+    - steampipe.akamaized.net
+    - steampipe-kr.akamaized.net
+    - steampipe-partner.akamaized.net
+    - dl.steam.clngaa.com
+    - dl.steam.ksyna.com
+    - st.dl.bscstorage.net
+    - st.dl.eccdnx.com
+    - st.dl.pinyuncloud.com
+    - steampipe.steamcontent.tnkjmec.com
+    - steampowered.com.8686c.com
+    - xz.pphimalayanrt.com
+    - +.content.steamchina.com
+    - steam.apac.qtlglb.com
+    - steam.eca.qtlglb.com
+    - steam.naeu.qtlglb.com
+    - steam.ru.qtlglb.com
+    - steam.cdn.on.net
+    - steam.cdn.orcon.net.nz
+    - steam.cdn.slingshot.co.nz
+    - steam.cdn.webra.ru
+rules:
+- DOMAIN,dns.alidns.com,Direct
+- DOMAIN,doh.pub,Direct
+- IP-CIDR,8.8.8.8/32,🤖 OpenAI,no-resolve
+- IP-CIDR,1.1.1.1/32,🤖 OpenAI,no-resolve
+- IP-CIDR,8.8.4.4/32,🚀 Global,no-resolve
+- IP-CIDR,1.0.0.1/32,🚀 Global,no-resolve
+- DOMAIN-SUFFIX,lan,Direct
+- DOMAIN-SUFFIX,local,Direct
+- DOMAIN-SUFFIX,localhost,Direct
+- DOMAIN-SUFFIX,home,Direct
+- DOMAIN-SUFFIX,arpa,Direct
+- DOMAIN-SUFFIX,internal,Direct
+- DOMAIN-SUFFIX,localdomain,Direct
+- DOMAIN-REGEX,^[^.]+$,Direct
+- RULE-SET,Lan,Direct
+- RULE-SET,SteamDownload,🎮 Steam Download
+- DOMAIN-SUFFIX,steamserver.net,🚀 Global
+- DOMAIN-SUFFIX,steamusercontent.com,🚀 Global
+- RULE-SET,Steam,🚀 Global
+- DOMAIN-SUFFIX,youtube.com,📺 YouTube
+- DOMAIN-SUFFIX,youtu.be,📺 YouTube
+- DOMAIN-SUFFIX,youtube-nocookie.com,📺 YouTube
+- DOMAIN-SUFFIX,googlevideo.com,📺 YouTube
+- DOMAIN-SUFFIX,ytimg.com,📺 YouTube
+- DOMAIN-SUFFIX,ggpht.com,📺 YouTube
+- DOMAIN-SUFFIX,ggpht.cn,📺 YouTube
+- DOMAIN-SUFFIX,yt.be,📺 YouTube
+- DOMAIN-SUFFIX,youtubei.googleapis.com,📺 YouTube
+- DOMAIN-SUFFIX,youtube.googleapis.com,📺 YouTube
+- DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com,📺 YouTube
+- DOMAIN-SUFFIX,video.google.com,📺 YouTube
+- RULE-SET,YouTube,📺 YouTube
+- DOMAIN-SUFFIX,openai.com,🤖 OpenAI
+- DOMAIN-SUFFIX,chatgpt.com,🤖 OpenAI
+- DOMAIN-SUFFIX,oaistatic.com,🤖 OpenAI
+- DOMAIN-SUFFIX,oaiusercontent.com,🤖 OpenAI
+- DOMAIN-SUFFIX,oaistatsig.com,🤖 OpenAI
+- DOMAIN-SUFFIX,ct.sendgrid.net,🤖 OpenAI
+- DOMAIN-SUFFIX,intercom.io,🤖 OpenAI
+- DOMAIN-SUFFIX,intercomcdn.com,🤖 OpenAI
+- DOMAIN,cdn.openaimerge.com,🤖 OpenAI
+- DOMAIN,challenges.cloudflare.com,🤖 OpenAI
+- DOMAIN,cdn.workos.com,🤖 OpenAI
+- DOMAIN,forwarder.workos.com,🤖 OpenAI
+- DOMAIN,frontend-apps-multi-region.workos.com,🤖 OpenAI
+- DOMAIN,images.workoscdn.com,🤖 OpenAI
+- DOMAIN,setup.workos.com,🤖 OpenAI
+- DOMAIN,workos.imgix.net,🤖 OpenAI
+- DOMAIN,js.stripe.com,🤖 OpenAI
+- DOMAIN,o207216.ingest.sentry.io,🤖 OpenAI
+- DOMAIN,o33249.ingest.sentry.io,🤖 OpenAI
+- DOMAIN,rum.browser-intake-datadoghq.com,🤖 OpenAI
+- RULE-SET,OpenAI,🤖 OpenAI
+- IP-CIDR,24.199.123.28/32,🤖 OpenAI,no-resolve
+- IP-CIDR,64.23.132.171/32,🤖 OpenAI,no-resolve
+- DOMAIN-SUFFIX,push.apple.com,Direct
+- DOMAIN-SUFFIX,ls.apple.com,Direct
+- RULE-SET,AdBlock,REJECT
+- RULE-SET,Apple,🍎 Apple
+- RULE-SET,Twitter,🐦 Twitter
+- RULE-SET,Telegram,✈️ Telegram
+- RULE-SET,TelegramIP,✈️ Telegram,no-resolve
+- PROCESS-NAME,Telegram.exe,✈️ Telegram
+- RULE-SET,ChinaMax,Direct
+- RULE-SET,Global,🚀 Global
+- RULE-SET,ChinaIP,Direct
+- MATCH,🚀 Global
