@@ -24,3 +24,12 @@ The consolidation is staged in `OmicronOasis/Egern-Config` on branch `unified-pr
 ## Not yet implemented
 
 This migration consolidates source files only. It does not yet create a shared rule schema, translate between client formats, generate client files, or run client-native validation. Those are Phase 2 tasks.
+
+
+## Follow-up: Clash Verge cleanup (2026-12-09)
+
+- The latest full Clash Verge / Mihomo profile was located in the private `OmicronOasis/FileRelay` repository.
+- The inherited `📊 Usage` selector was removed. The actual `Subscription` provider and its references remain in the private ready-to-use profile.
+- A public `clash/ClashVerge.yaml` template was added with a reserved `example.invalid` provider URL. The personal provider hostname and token were removed from the public copy.
+- The legacy `clash/legacy/myRules.ini` remains for historical reference.
+- The public template was parsed as YAML after editing; it contains 39 strategy groups and 67 explicit routing rules. The private profile contains 39 strategy groups and 68 explicit routing rules (one additional private-provider direct rule).
