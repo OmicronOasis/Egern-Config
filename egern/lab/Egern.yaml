@@ -1,0 +1,843 @@
+ipv6: true
+allow_external_connections: true
+block_quic: false
+hijack_dns:
+- '*'
+proxy_latency_test_url: https://www.gstatic.com/generate_204
+dns:
+  bootstrap:
+  - 223.5.5.5
+  - 119.29.29.29
+  upstreams:
+    Domestic DNS:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    OpenAI DNS:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+    Global DNS:
+    - https://8.8.4.4/dns-query
+    - https://1.0.0.1/dns-query
+  forward:
+  - domain_suffix:
+      match: lan
+      value: system
+  - domain_suffix:
+      match: local
+      value: system
+  - domain_suffix:
+      match: localhost
+      value: system
+  - domain_suffix:
+      match: home
+      value: system
+  - domain_suffix:
+      match: arpa
+      value: system
+  - domain_suffix:
+      match: internal
+      value: system
+  - domain_suffix:
+      match: localdomain
+      value: system
+  - domain_regex:
+      match: ^[^.]+$
+      value: system
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
+      value: system
+      update_interval: 86400
+  - domain:
+      match: dns.alidns.com
+      value: bootstrap
+  - domain:
+      match: doh.pub
+      value: bootstrap
+  - domain:
+      match: api.kuaileigo.sbs
+      value: Domestic DNS
+  - domain_suffix:
+      match: openai.com
+      value: OpenAI DNS
+  - domain_suffix:
+      match: chatgpt.com
+      value: OpenAI DNS
+  - domain_suffix:
+      match: oaistatic.com
+      value: OpenAI DNS
+  - domain_suffix:
+      match: oaiusercontent.com
+      value: OpenAI DNS
+  - domain_suffix:
+      match: oaistatsig.com
+      value: OpenAI DNS
+  - domain_suffix:
+      match: ct.sendgrid.net
+      value: OpenAI DNS
+  - domain_suffix:
+      match: intercom.io
+      value: OpenAI DNS
+  - domain_suffix:
+      match: intercomcdn.com
+      value: OpenAI DNS
+  - domain:
+      match: cdn.openaimerge.com
+      value: OpenAI DNS
+  - domain:
+      match: challenges.cloudflare.com
+      value: OpenAI DNS
+  - domain:
+      match: cdn.workos.com
+      value: OpenAI DNS
+  - domain:
+      match: forwarder.workos.com
+      value: OpenAI DNS
+  - domain:
+      match: frontend-apps-multi-region.workos.com
+      value: OpenAI DNS
+  - domain:
+      match: images.workoscdn.com
+      value: OpenAI DNS
+  - domain:
+      match: setup.workos.com
+      value: OpenAI DNS
+  - domain:
+      match: workos.imgix.net
+      value: OpenAI DNS
+  - domain:
+      match: js.stripe.com
+      value: OpenAI DNS
+  - domain:
+      match: o207216.ingest.sentry.io
+      value: OpenAI DNS
+  - domain:
+      match: o33249.ingest.sentry.io
+      value: OpenAI DNS
+  - domain:
+      match: rum.browser-intake-datadoghq.com
+      value: OpenAI DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+      value: OpenAI DNS
+      update_interval: 86400
+  - domain_suffix:
+      match: youtube.com
+      value: Global DNS
+  - domain_suffix:
+      match: youtu.be
+      value: Global DNS
+  - domain_suffix:
+      match: youtube-nocookie.com
+      value: Global DNS
+  - domain_suffix:
+      match: googlevideo.com
+      value: Global DNS
+  - domain_suffix:
+      match: ytimg.com
+      value: Global DNS
+  - domain_suffix:
+      match: ggpht.com
+      value: Global DNS
+  - domain_suffix:
+      match: ggpht.cn
+      value: Global DNS
+  - domain_suffix:
+      match: yt.be
+      value: Global DNS
+  - domain_suffix:
+      match: youtubei.googleapis.com
+      value: Global DNS
+  - domain_suffix:
+      match: youtube.googleapis.com
+      value: Global DNS
+  - domain_suffix:
+      match: youtubeembeddedplayer.googleapis.com
+      value: Global DNS
+  - domain_suffix:
+      match: video.google.com
+      value: Global DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+      value: Global DNS
+      update_interval: 86400
+  - domain_suffix:
+      match: apple.com
+      value: Domestic DNS
+  - domain_suffix:
+      match: icloud.com
+      value: Domestic DNS
+  - domain_suffix:
+      match: icloud-content.com
+      value: Domestic DNS
+  - domain_suffix:
+      match: cdn-apple.com
+      value: Domestic DNS
+  - domain_suffix:
+      match: apple-dns.net
+      value: Domestic DNS
+  - domain_suffix:
+      match: aaplimg.com
+      value: Domestic DNS
+  - domain_suffix:
+      match: mzstatic.com
+      value: Domestic DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
+      value: Domestic DNS
+      update_interval: 86400
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
+      value: Global DNS
+      update_interval: 86400
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Telegram/Telegram.list
+      value: Global DNS
+      update_interval: 86400
+  - domain_suffix:
+      match: cn
+      value: Domestic DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax.list
+      value: Domestic DNS
+      update_interval: 86400
+  - domain_wildcard:
+      match: '*'
+      value: Global DNS
+  hosts:
+    localhost:
+    - 127.0.0.1
+    - ::1
+    '*.localhost':
+    - 127.0.0.1
+    - ::1
+  proxy_nameservers:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  skip_tls_verify: false
+real_ip_domains:
+- lan
+- '*.lan'
+- local
+- '*.local'
+- localhost
+- '*.localhost'
+- home
+- '*.home'
+- arpa
+- '*.arpa'
+- internal
+- '*.internal'
+- localdomain
+- '*.localdomain'
+- apple.com
+- '*.apple.com'
+- icloud.com
+- '*.icloud.com'
+- time.*.com
+- time.*.gov
+- time.*.edu.cn
+- ntp.*.com
+- ntp.*.org
+- market.xiaomi.com
+- '*.market.xiaomi.com'
+policy_groups:
+- external:
+    name: 📊 Usage
+    type: select
+    urls: []
+    filter: (?i)^(?!.*(?:续费|官网|安装最新版|尽快|打开上面)).*$
+    update_interval: 7200
+    hidden: false
+- select:
+    name: Direct
+    policies:
+    - DIRECT
+    hidden: true
+- select:
+    name: 🚀 Global
+    policies:
+    - 🇭🇰 Hong Kong
+    - 🇸🇬 Singapore
+    - 🇯🇵 Japan
+    - 🌏 Taiwan
+    - 🇺🇸 United States
+    - 🎯 Manual
+    - Direct
+    latency_test_url: https://www.gstatic.com/generate_204
+- select:
+    name: 🎯 Manual
+    policies:
+    - DIRECT
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*$
+- select:
+    name: 🤖 OpenAI
+    policies:
+    - 🇸🇬 Singapore · OpenAI
+    - 🇯🇵 Japan · OpenAI
+    - 🌏 Taiwan · OpenAI
+    - 🇺🇸 United States · OpenAI
+    latency_test_url: https://chatgpt.com/cdn-cgi/trace
+- select:
+    name: ✈️ Telegram
+    policies:
+    - 🇸🇬 Singapore · Telegram
+    - 🇭🇰 Hong Kong · Telegram
+    - 🇯🇵 Japan · Telegram
+    - 🌏 Taiwan · Telegram
+    - 🇺🇸 United States · Telegram
+    latency_test_url: https://telegram.org/favicon.ico
+- select:
+    name: 📺 YouTube
+    policies:
+    - 🇭🇰 Hong Kong · CN
+    - ⚡ CN Auto
+    - 🇸🇬 Singapore · CN
+    - 🇯🇵 Japan · CN
+    - 🇰🇷 South Korea · CN
+    - 🇻🇳 Vietnam · CN
+    latency_test_url: https://www.youtube.com/generate_204
+- select:
+    name: 🐦 Twitter
+    policies:
+    - 🇭🇰 Hong Kong · Twitter
+    - 🇸🇬 Singapore · Twitter
+    - 🇯🇵 Japan · Twitter
+    - 🌏 Taiwan · Twitter
+    - 🇺🇸 United States · Twitter
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+- select:
+    name: 🍎 Apple
+    policies:
+    - Direct
+    - 🇭🇰 Hong Kong · Apple
+    - 🇸🇬 Singapore · Apple
+    - 🇯🇵 Japan · Apple
+    - 🌏 Taiwan · Apple
+    - 🇺🇸 United States · Apple
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+- auto_test:
+    name: 🇭🇰 Hong Kong
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+    latency_test_url: https://www.gstatic.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: false
+- auto_test:
+    name: 🇸🇬 Singapore
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+    latency_test_url: https://www.gstatic.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: false
+- auto_test:
+    name: 🇯🇵 Japan
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+    latency_test_url: https://www.gstatic.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: false
+- auto_test:
+    name: 🌏 Taiwan
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+    latency_test_url: https://www.gstatic.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: false
+- auto_test:
+    name: 🇺🇸 United States
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+    latency_test_url: https://www.gstatic.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: false
+- auto_test:
+    name: 🇭🇰 Hong Kong · Twitter
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇸🇬 Singapore · Twitter
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇯🇵 Japan · Twitter
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🌏 Taiwan · Twitter
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇺🇸 United States · Twitter
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+    latency_test_url: https://abs.twimg.com/favicons/twitter.3.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇸🇬 Singapore · Telegram
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+    latency_test_url: https://telegram.org/favicon.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇭🇰 Hong Kong · Telegram
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+    latency_test_url: https://telegram.org/favicon.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇯🇵 Japan · Telegram
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+    latency_test_url: https://telegram.org/favicon.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🌏 Taiwan · Telegram
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+    latency_test_url: https://telegram.org/favicon.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇺🇸 United States · Telegram
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+    latency_test_url: https://telegram.org/favicon.ico
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇸🇬 Singapore · OpenAI
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+    latency_test_url: https://chatgpt.com/cdn-cgi/trace
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇯🇵 Japan · OpenAI
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+    latency_test_url: https://chatgpt.com/cdn-cgi/trace
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🌏 Taiwan · OpenAI
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+    latency_test_url: https://chatgpt.com/cdn-cgi/trace
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇺🇸 United States · OpenAI
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+    latency_test_url: https://chatgpt.com/cdn-cgi/trace
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: ⚡ CN Auto
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇭🇰 Hong Kong · CN
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?=.*香港)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇸🇬 Singapore · CN
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?=.*新加坡)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇯🇵 Japan · CN
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?=.*日本)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇰🇷 South Korea · CN
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?=.*韩国)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇻🇳 Vietnam · CN
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?=.*越南)[\s+]*(?:(?:🇭🇰|🇸🇬|🇯🇵|🇰🇷|🇻🇳)[\s+]*)?专线[-\s+]*(?:(?:香港[\s+]*0[1-6]|新加坡[\s+]*01|日本[\s+]*0[12])[\s+]*\|[\s+]*x2|(?:香港家庭[\s+]*02|日本家庭|韩国家庭|越南家庭)[\s+]*\|[\s+]*x3)[\s+]*$
+    latency_test_url: https://www.youtube.com/generate_204
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇭🇰 Hong Kong · Apple
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:香港|🇭🇰|Hong Kong)
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇸🇬 Singapore · Apple
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:新加坡|🇸🇬|Singapore)
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇯🇵 Japan · Apple
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:日本|🇯🇵|Japan)
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🌏 Taiwan · Apple
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:台湾|台灣|臺灣|🇹🇼|Taiwan)
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+- auto_test:
+    name: 🇺🇸 United States · Apple
+    policies:
+    - 📊 Usage
+    flatten: true
+    filter: (?i)^(?!.*(?:剩余流量|下次重置|套餐到期|续费|官网|安装最新版|尽快|打开上面)).*(?:美国|美國|🇺🇸|United States)
+    latency_test_url: https://captive.apple.com/hotspot-detect.html
+    interval: 90
+    tolerance: 0
+    timeout: 5
+    hidden: true
+rules:
+- domain:
+    match: api.kuaileigo.sbs
+    policy: Direct
+- domain:
+    match: dns.alidns.com
+    policy: Direct
+- domain:
+    match: doh.pub
+    policy: Direct
+- ip_cidr:
+    match: 8.8.8.8/32
+    policy: 🤖 OpenAI
+    no_resolve: true
+- ip_cidr:
+    match: 1.1.1.1/32
+    policy: 🤖 OpenAI
+    no_resolve: true
+- ip_cidr:
+    match: 8.8.4.4/32
+    policy: 🚀 Global
+    no_resolve: true
+- ip_cidr:
+    match: 1.0.0.1/32
+    policy: 🚀 Global
+    no_resolve: true
+- domain_suffix:
+    match: lan
+    policy: Direct
+- domain_suffix:
+    match: local
+    policy: Direct
+- domain_suffix:
+    match: localhost
+    policy: Direct
+- domain_suffix:
+    match: home
+    policy: Direct
+- domain_suffix:
+    match: arpa
+    policy: Direct
+- domain_suffix:
+    match: internal
+    policy: Direct
+- domain_suffix:
+    match: localdomain
+    policy: Direct
+- domain_regex:
+    match: ^[^.]+$
+    policy: Direct
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
+    policy: Direct
+    update_interval: 86400
+- domain_suffix:
+    match: youtube.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: youtu.be
+    policy: 📺 YouTube
+- domain_suffix:
+    match: youtube-nocookie.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: googlevideo.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: ytimg.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: ggpht.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: ggpht.cn
+    policy: 📺 YouTube
+- domain_suffix:
+    match: yt.be
+    policy: 📺 YouTube
+- domain_suffix:
+    match: youtubei.googleapis.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: youtube.googleapis.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: youtubeembeddedplayer.googleapis.com
+    policy: 📺 YouTube
+- domain_suffix:
+    match: video.google.com
+    policy: 📺 YouTube
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+    policy: 📺 YouTube
+    update_interval: 86400
+- rule_set:
+    match: https://github.com/217heidai/adblockfilters/releases/download/rule/adblockloon.list
+    policy: REJECT
+    update_interval: 86400
+- domain_suffix:
+    match: openai.com
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: chatgpt.com
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: oaistatic.com
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: oaiusercontent.com
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: oaistatsig.com
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: ct.sendgrid.net
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: intercom.io
+    policy: 🤖 OpenAI
+- domain_suffix:
+    match: intercomcdn.com
+    policy: 🤖 OpenAI
+- domain:
+    match: cdn.openaimerge.com
+    policy: 🤖 OpenAI
+- domain:
+    match: challenges.cloudflare.com
+    policy: 🤖 OpenAI
+- domain:
+    match: cdn.workos.com
+    policy: 🤖 OpenAI
+- domain:
+    match: forwarder.workos.com
+    policy: 🤖 OpenAI
+- domain:
+    match: frontend-apps-multi-region.workos.com
+    policy: 🤖 OpenAI
+- domain:
+    match: images.workoscdn.com
+    policy: 🤖 OpenAI
+- domain:
+    match: setup.workos.com
+    policy: 🤖 OpenAI
+- domain:
+    match: workos.imgix.net
+    policy: 🤖 OpenAI
+- domain:
+    match: js.stripe.com
+    policy: 🤖 OpenAI
+- domain:
+    match: o207216.ingest.sentry.io
+    policy: 🤖 OpenAI
+- domain:
+    match: o33249.ingest.sentry.io
+    policy: 🤖 OpenAI
+- domain:
+    match: rum.browser-intake-datadoghq.com
+    policy: 🤖 OpenAI
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
+    policy: 🤖 OpenAI
+    update_interval: 86400
+- domain_suffix:
+    match: push.apple.com
+    policy: Direct
+- domain_suffix:
+    match: ls.apple.com
+    policy: Direct
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All.list
+    policy: 🍎 Apple
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
+    policy: 🐦 Twitter
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Telegram/Telegram.list
+    policy: ✈️ Telegram
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax.list
+    policy: Direct
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Global/Global.list
+    policy: 🚀 Global
+    update_interval: 86400
+- geoip:
+    match: CN
+    policy: Direct
+- default:
+    policy: 🚀 Global
+default_subscription_group: 📊 Usage
