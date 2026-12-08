@@ -1,3 +1,9 @@
+# Egern 较新候选配置｜2026-12-08
+# 本文件与仓库根目录 Egern.yaml 是两份不同版本，请勿混用订阅入口。
+# 订阅入口：在 Egern 的「📊 Usage」外部策略组中添加自己的机场订阅 URL。
+# 私人订阅地址保存在 Egern 客户端，不要写入公开仓库。
+# 配置字段、规则类型和策略组名称保留原样，避免破坏客户端识别与规则引用。
+
 ipv6: true
 allow_external_connections: true
 block_quic: false
