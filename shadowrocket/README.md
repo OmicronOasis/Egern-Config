@@ -1,10 +1,44 @@
-# Shadowrocket
+# Shadowrocket（小火箭）使用说明
 
-Canonical configuration: [Aether.conf](./Aether.conf)
+## 配置文件
 
-- Source repository: [OmicronOasis/shadowrocket-config](https://github.com/OmicronOasis/shadowrocket-config)
-- Source revision: `8977804174843ac4f18e155830eb35bfef4e8b3a`
-- Source updated: 2026-12-08
-- Contains 16 proxy-group definitions, 1,738 rule lines, and 20 remote RULE-SET references.
+- 文件：[Aether.conf](./Aether.conf)
+- 远程地址：`https://raw.githubusercontent.com/OmicronOasis/Egern-Config/main/shadowrocket/Aether.conf`
 
-The source repository also contained `Shadowrocket_2026_rules_ads.conf`, but GitHub reported the same blob SHA for that file and `Aether.conf`. This repository keeps only the canonical `Aether.conf` to avoid duplicate maintenance.
+这份文件负责小火箭的规则、策略组和分流，不包含你的私人机场订阅地址，也不负责提供机场节点。
+
+## 第一次使用
+
+1. 在小火箭首页单独添加机场订阅（首页右上角「+」→ 订阅）。
+2. 更新订阅，确认节点已经出现。
+3. 导入上面的 `Aether.conf` 远程配置。
+4. 在配置模式下检查策略组和规则是否正常。
+5. 选择一个可用节点测试连接。
+
+## 两种更新要分开
+
+- **更新规则：** 刷新 `Aether.conf` 远程配置。
+- **更新机场节点：** 刷新小火箭中的机场订阅。
+
+更新其中一个，不代表另一个也会更新。私人订阅始终留在小火箭本地，不要写入公开配置。
+
+## 节点名称匹配
+
+当前配置使用地区名称筛选节点，主要包括：
+
+- Hong Kong / 香港 / HK
+- Singapore / 新加坡 / SG
+- United States / 美国 / US
+
+如果某个地区策略组为空，先检查机场节点的实际名称是否符合筛选条件，不要先删除规则。
+
+## 常见问题
+
+**订阅有节点，但策略组为空？**  
+检查节点名称是否符合地区筛选条件。
+
+**规则更新后节点没有变化？**  
+这是正常的：规则配置与机场订阅是两套独立内容。需要分别刷新。
+
+**配置导入后没有按规则分流？**  
+检查是否选中了该配置，并确认小火箭处于配置（Config）路由模式。
