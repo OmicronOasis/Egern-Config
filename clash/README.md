@@ -1,13 +1,20 @@
-# Clash-related rules
+# Clash Verge / Mihomo
 
-This folder preserves the original `myRules.ini` from [OmicronOasis/MyConfigFile](https://github.com/OmicronOasis/MyConfigFile).
+## Public template
 
-## Important
+- [ClashVerge.yaml](./ClashVerge.yaml): public configuration template.
+- The subscription provider uses a reserved `example.invalid` URL, not a real account URL.
+- Before use, copy the file to a private location and replace the placeholder with your own subscription URL.
+- The public file intentionally excludes the private provider hostname and subscription token.
 
-- Format: ACL4SSR / SubConverter-style INI ruleset and custom proxy-group definitions.
-- It contains 20 ruleset declarations and 16 custom proxy-group declarations.
-- It is **not a complete Clash Verge YAML configuration**.
-- Source repository's latest commit is from 2024-01-19. Treat it as legacy until its upstream rule URLs and current use are reviewed.
-- The original file is preserved without changing its rules or group definitions.
+## Private ready-to-use profile
 
-A current Clash Verge YAML profile is not present in the four source repositories supplied for this consolidation.
+The full configuration with the personal subscription URL is stored in the private repository `OmicronOasis/FileRelay`, at `ClashVerge.yaml`.
+
+## Legacy rules
+
+- [legacy/myRules.ini](./legacy/myRules.ini): original ACL4SSR / SubConverter-style rules and custom proxy groups, retained for reference.
+
+## Change in this revision
+
+The inherited `📊 Usage` selector has been removed. The `Subscription` provider remains and is still referenced by the manual and regional groups. All other strategy groups and routing rules are retained in the private profile.
